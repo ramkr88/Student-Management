@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Student Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Welcome, {{ user.first_name|default:user.username }}</h2>
+    <p>Your email: {{ user.email }}</p>
+    {% if user.profile %}
+        <p>Your phone: {{ user.profile.phone }}</p>
+    {% endif %}
+    <p>
+        This is a simple student dashboard. You are now logged in.
+    </p>
+</div>
+{% endblock %}
+
+

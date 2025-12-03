@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login | Student Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Student Login</h2>
+    <form method="post" id="login-form" novalidate>
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_email">Email</label>
+            {{ form.email }}
+        </div>
+        <div class="form-group">
+            <label for="id_password">Password</label>
+            {{ form.password }}
+        </div>
+
+        {% if form.errors %}
+            <div class="form-errors">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <button type="submit" class="btn-primary">Login</button>
+        <p class="form-footer">
+            New here?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+    </form>
+</div>
+{% endblock %}
+
+
